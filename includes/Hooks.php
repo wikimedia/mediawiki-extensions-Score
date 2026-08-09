@@ -3,7 +3,6 @@
 namespace MediaWiki\Extension\Score;
 
 use MediaWiki\Config\Config;
-use MediaWiki\MainConfigNames;
 use MediaWiki\Parser\Hook\ParserFirstCallInitHook;
 use MediaWiki\Specials\Hook\SoftwareInfoHook;
 
@@ -18,15 +17,6 @@ class Hooks implements
 
 	/** @inheritDoc */
 	public function onParserFirstCallInit( $parser ) {
-		global $wgScoreTrim;
-		if ( $this->config->get( 'ScoreUseSvg' ) ) {
-			// For SVG, always set true
-			$wgScoreTrim = true;
-		}
-		if ( $wgScoreTrim === null ) {
-			// Default to if we use Image Magick, since it requires Image Magick.
-			$wgScoreTrim = $this->config->get( MainConfigNames::UseImageMagick );
-		}
 		$parser->setHook( 'score', Score::render( ... ) );
 	}
 

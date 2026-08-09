@@ -33,7 +33,6 @@ class ScoreTest extends MediaWikiIntegrationTestCase {
 			'wgScoreDirectory' => false,
 			'wgUploadDirectory' => $tempDir,
 			'wgScoreFileBackend' => false,
-			'wgScoreUseSvg' => false
 		] );
 	}
 
@@ -172,6 +171,44 @@ class ScoreTest extends MediaWikiIntegrationTestCase {
 
 		$version = Score::getLilypondVersion();
 		$this->assertEquals( '9.99.9', $version );
+	}
+
+	/**
+	 * Test imageSize() returns same dimensions as PNG (within 1 percent)
+	 */
+	public function testImageSizeA4Svg() {
+		// PNG: 835 × 1181
+		$filename = __DIR__ . '/testdata/size-test-a4';
+		[ $png_width, $png_height ] = getimagesize( "{$filename}.png" );
+		[ $width, $height ] = Score::imageSize( "{$filename}.svg" );
+		$w_diff = abs( $width - $png_width ) / $png_width;
+		$h_diff = abs( $height - $png_height ) / $png_height;
+		$this->assertLessThanOrEqual( 0.01, $w_diff );
+		$this->assertLessThanOrEqual( 0.01, $h_diff );
+	}
+
+	/**
+	 * Test imageSize() returns same dimensions as PNG (within 1 percent)
+	 */
+	public function testImageSizeGeneratedSvg() {
+		// PNG: 253 × 121
+		$filename = __DIR__ . '/testdata/example01.Euphonium_infobox_range';
+		[ $png_width, $png_height ] = getimagesize( "{$filename}.png" );
+		[ $width, $height ] = Score::imageSize( "{$filename}.svg" );
+		$w_diff = abs( $width - $png_width ) / $png_width;
+		$h_diff = abs( $height - $png_height ) / $png_height;
+		$this->assertLessThanOrEqual( 0.01, $w_diff );
+		$this->assertLessThanOrEqual( 0.01, $h_diff );
+	}
+
+	/**
+	 * Test imageSize() returns [0,0] dimensions on invalid SVG; image failure handled
+	 * elsewhere by assertSvgIsSafe
+	 */
+	public function testImageSizeBadSvg() {
+		[ $width, $height ] = Score::imageSize( __DIR__ . '/testdata/bad-file.svg' );
+		$this->assertSame( 0, $width );
+		$this->assertSame( 0, $height );
 	}
 
 	/**

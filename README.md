@@ -23,24 +23,19 @@ Instructions to set up a Shellbox server can be found at:
 
 Ensure the following additional packages are installed in your Shellbox container:
 
-* LilyPond (version 2.23.82 or later is required)
+* LilyPond (version 2.24 or later is required)
 * FluidSynth
 * A SoundFont for FluidSynth, for example, Fluid (R3) General MIDI SoundFont (GM)
 * LAME
 
-If you are *not* using SVG output, you will also need to install:
-
-* Ghostscript
-* ImageMagick
-
 You'll also want fonts for whatever characters are used in lyrics. The Noto
 font family may be a good choice as it aims to cover all scripts.
 
-Note that upstream packaging changed for versions 2.23 and later; a tarball
-can be downloaded directly from the GitLab
+A tarball can be downloaded directly from the GitLab
 [releases page](https://gitlab.com/lilypond/lilypond/-/releases) and extracted
 into `/usr/local/lilypond` (for example). In this case, the binary locations for
 the extension setup (see below) will be:
+
 ```
 /usr/local/lilypond/bin/lilypond
 /usr/local/lilypond/bin/abc2ly
@@ -63,15 +58,6 @@ Configure its location with `$wgShellboxShell`, typically:
 $wgShellboxShell = 'C:\Program Files\Git\bin\bash.exe';
 ```
 
-GhostScript is distributed with LilyPond, however this GhostScript cannot find
-its library directory unless an environment variable is set, e.g.:
-
-```
-$wgScoreEnvironment = [
-	'GS_LIB' => 'C:\Program Files (x86)\LilyPond\usr\share\ghostscript\9.21\Resource\Init'
-];
-```
-
 ## Extension setup
 
 1. Change to the "extensions" directory of your MediaWiki installation.
@@ -84,15 +70,8 @@ $wgScoreEnvironment = [
 4. Add the following lines to the `LocalSettings.php` file:
 ```php
    wfLoadExtension( 'Score' );
-   $wgScoreTrim = true;
 ```
-5. If you want to use SVG output, add:
-```php
-   $wgScoreUseSvg = true;
-```
-   If you are not using SVG, you will need to ensure Score knows where to find
-   Ghostscript and ImageMagick binaries (see below).
-6. If you are using Shellbox to sandbox your lilypond processes, add:
+5. If you are using Shellbox to sandbox your lilypond processes, add:
 ```php
    $wgShellboxUrls['score'] = 'http://shellbox.internal/shellbox';
    $wgShellboxSecretKey = '... your secret key ...';
@@ -106,12 +85,10 @@ you need to customise the locations of any of the binaries, you can copy the
 lines below and change them as necessary:
 
 ```php
-$wgImageMagickConvertCommand = '/usr/bin/convert';
 $wgScoreLilyPond = '/usr/bin/lilypond';
 $wgScoreAbc2Ly = '/usr/bin/abc2ly'; /* part of LilyPond */
 $wgScoreFluidsynth = '/usr/bin/fluidsynth';
-$wgScoreSoundfont = '/usr/share/sounds/sf2/FluidR3_GM.sf2'; /* for FluidSynth */
-$wgScoreGhostScript = '/usr/bin/gs';
+$wgScoreSoundfont = '/usr/share/sounds/sf2/FluidR3_GM.sf2';  # for FluidSynth
 ```
 
 ## Usage
@@ -123,8 +100,7 @@ For a simple score, use e.g.
 <score>\relative c' { f d f a d f e d cis a cis e a g f e }</score>
 ```
 
-This will render the appropriate score as a PNG image.
-
+This will render the appropriate score as an SVG image.
 You may also specify attributes to the score tags in the general form
 
 ```

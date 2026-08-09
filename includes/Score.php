@@ -26,6 +26,7 @@
 namespace MediaWiki\Extension\Score;
 
 use Exception;
+use InvalidSVGException;
 use MediaWiki\Html\Html;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\Logger\LoggerFactory;
@@ -38,6 +39,7 @@ use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use MediaWiki\WikiMap\WikiMap;
 use Shellbox\Command\BoxedCommand;
+use SVGReader;
 use Wikimedia\FileBackend\FileBackend;
 use Wikimedia\FileBackend\FSFileBackend;
 use Wikimedia\LockManager\NullLockManager;
@@ -474,7 +476,7 @@ class Score {
 	 * @throws ScoreException if an error occurs.
 	 */
 	private static function generateHTML( ?Parser $parser, $code, $options ) {
-		global $wgScoreOfferSourceDownload, $wgScoreUseSvg;
+		global $wgScoreOfferSourceDownload;
 
 		$cleanup = new ScopedCallback( function () use ( $options ) {
 			self::eraseDirectory( $options['factory_directory'] );
@@ -495,11 +497,9 @@ class Score {
 			$existingFiles[$file] = true;
 		}
 
-		/* Generate SVG, PNG and MIDI files if necessary */
-		$imageFileName = "{$options['file_name_prefix']}.png";
-		$imageSvgFileName = "{$options['file_name_prefix']}.svg";
-		$multi1FileName = "{$options['file_name_prefix']}-page1.png";
-		$multi1SvgFileName = "{$options['file_name_prefix']}-1.svg";
+		/* Generate SVG and MIDI files if necessary */
+		$imageFileName = "{$options['file_name_prefix']}.svg";
+		$multi1FileName = "{$options['file_name_prefix']}-1.svg";
 		$midiFileName = "{$options['file_name_prefix']}.midi";
 		$metaDataFileName = "{$options['file_name_prefix']}.json";
 		$audioUrl = '';
@@ -522,16 +522,11 @@ class Score {
 				&& !isset( $existingFiles[$multi1FileName] )
 			)
 			|| (
-				$wgScoreUseSvg
-				&& !isset( $existingFiles[$multi1SvgFileName] )
-				&& !isset( $existingFiles[$imageSvgFileName] )
-			)
-			|| (
 				!isset( $metaData[$imageFileName]['size'] )
 				&& !isset( $metaData[$multi1FileName]['size'] )
 			)
 			|| !isset( $existingFiles[$midiFileName] ) ) {
-			$existingFiles += self::generatePngAndMidi( $code, $options, $metaData );
+			$existingFiles += self::generateSvgAndMidi( $code, $options, $metaData );
 		}
 
 		/* Generate audio file if necessary */
@@ -583,14 +578,11 @@ class Score {
 				'height' => $height,
 				'alt' => $code,
 			];
-			if ( $wgScoreUseSvg ) {
-				$attribs['src'] = "{$options['dest_url']}/$imageSvgFileName";
-			}
 			$link = Html::rawElement( 'img', $attribs );
 		} elseif ( isset( $existingFiles[$multi1FileName] ) ) {
 			$link = '';
 			for ( $i = 1; ; ++$i ) {
-				$fileName = "{$options['file_name_prefix']}-page$i.png";
+				$fileName = "{$options['file_name_prefix']}-$i.svg";
 				if ( !isset( $existingFiles[$fileName] ) ) {
 					break;
 				}
@@ -607,10 +599,6 @@ class Score {
 					'title' => $pageNumb,
 					'style' => "margin-bottom:1em"
 				];
-				if ( $wgScoreUseSvg ) {
-					$svgFileName = "{$options['file_name_prefix']}-$i.svg";
-					$attribs['src'] = "{$options['dest_url']}/$svgFileName";
-				}
 				$link .= Html::rawElement( 'img', $attribs );
 			}
 		} else {
@@ -652,12 +640,8 @@ class Score {
 			'class' => 'mw-ext-score noresize'
 		];
 
-		// support SVG dark mode output, T431148
-		if ( $wgScoreUseSvg ) {
-			$attributes['class'] .= ' mw-ext-score-svg skin-invert';
-		} else {
-			$attributes['class'] .= ' mw-ext-score-png';
-		}
+		// support SVG dark mode output using "skin-invert" CSS class, T431148
+		$attributes['class'] .= ' mw-ext-score-svg skin-invert';
 
 		if ( $options['override_midi']
 			|| isset( $existingFiles["{$options['file_name_prefix']}.midi"] ) ) {
@@ -677,7 +661,7 @@ class Score {
 	}
 
 	/**
-	 * Generates score PNG file(s) and a MIDI file. Stores lilypond file.
+	 * Generates score SVG file(s) and a MIDI file. Stores lilypond file.
 	 *
 	 * @param string $code Score code.
 	 * @param array $options Rendering options. They are the same as for
@@ -689,10 +673,9 @@ class Score {
 	 *
 	 * @throws ScoreException on error.
 	 */
-	private static function generatePngAndMidi( $code, $options, &$metaData ) {
-		global $wgScoreLilyPond, $wgScoreTrim, $wgScoreDisableExec,
-			$wgScoreGhostscript, $wgScoreAbc2Ly, $wgImageMagickConvertCommand, $wgScoreUseSvg,
-			$wgShellboxShell, $wgPhpCli, $wgScoreEnvironment, $wgScoreImageMagickConvert;
+	private static function generateSvgAndMidi( $code, $options, &$metaData ) {
+		global $wgScoreLilyPond, $wgScoreDisableExec, $wgScoreAbc2Ly,
+			$wgShellboxShell, $wgPhpCli, $wgScoreEnvironment;
 
 		if ( $wgScoreDisableExec ) {
 			throw new ScoreDisabledException();
@@ -707,24 +690,16 @@ class Score {
 			->routeName( 'score-lilypond' )
 			->params(
 				$wgShellboxShell,
-				'scripts/generatePngAndMidi.sh' )
+				'scripts/generateSvgAndMidi.sh' )
 			->outputFileToFile( 'file.midi', $factoryMidi )
-			->outputGlobToFile( 'file', 'png', $factoryDirectory )
 			->outputGlobToFile( 'file', 'svg', $factoryDirectory )
 			->includeStderr()
 			->environment( [
 				'SCORE_ABC2LY' => $wgScoreAbc2Ly,
 				'SCORE_LILYPOND' => $wgScoreLilyPond,
-				'SCORE_USESVG' => $wgScoreUseSvg ? 'yes' : 'no',
-				'SCORE_GHOSTSCRIPT' => $wgScoreGhostscript,
-				'SCORE_CONVERT' => $wgScoreImageMagickConvert ?: $wgImageMagickConvertCommand,
-				'SCORE_TRIM' => $wgScoreTrim ? 'yes' : 'no',
 				'SCORE_PHP' => $wgPhpCli
 			] + $wgScoreEnvironment );
-		self::addScript( $command, 'generatePngAndMidi.sh' );
-		if ( !$wgScoreUseSvg ) {
-			self::addScript( $command, 'extractPostScriptPageSize.php' );
-		}
+		self::addScript( $command, 'generateSvgAndMidi.sh' );
 		if ( $options['lang'] === 'lilypond' ) {
 			if ( $options['raw'] ) {
 				$lilypondCode = $code;
@@ -756,14 +731,14 @@ class Score {
 
 		$numPages = 0;
 		for ( $i = 1; ; $i++ ) {
-			if ( !$result->wasReceived( "file-page$i.png" ) ) {
+			if ( !$result->wasReceived( "file-$i.svg" ) ) {
 				$numPages = $i - 1;
 				break;
 			}
 		}
 
-		# LilyPond 2.24+ generates file.png and file.svg if there is only one page
-		if ( $wgScoreUseSvg && $result->wasReceived( 'file.svg' ) ) {
+		# LilyPond 2.24+ generates file.svg if there is only one page
+		if ( $result->wasReceived( 'file.svg' ) ) {
 			$numPages = 1;
 		}
 
@@ -815,43 +790,28 @@ class Score {
 			}
 		}
 
-		// Add the PNG and SVG image files
+		// Add the SVG image files
 		for ( $i = 1; $i <= $numPages; ++$i ) {
-			$srcPng = "$factoryDirectory/file-page$i.png";
-			$srcSvg = "$factoryDirectory/file-$i.svg";
-			$dstPngFileName = "{$options['file_name_prefix']}-page$i.png";
-			$dstSvgFileName = "{$options['file_name_prefix']}-$i.svg";
+			$src = "$factoryDirectory/file-$i.svg";
+			$dstFileName = "{$options['file_name_prefix']}-$i.svg";
 			if ( $numPages === 1 ) {
-				$dstPngFileName = "{$options['file_name_prefix']}.png";
-				if ( $wgScoreUseSvg ) {
-					$srcPng = "$factoryDirectory/file.png";
-					$srcSvg = "$factoryDirectory/file.svg";
-					$dstSvgFileName = "{$options['file_name_prefix']}.svg";
-				}
+				$src = "$factoryDirectory/file.svg";
+				$dstFileName = "{$options['file_name_prefix']}.svg";
 			}
-			$destPng = "{$options['dest_storage_path']}/$dstPngFileName";
+			[ $width, $height ] = self::imageSize( $src );
+			$metaData[$dstFileName]['size'] = [ $width, $height ];
+			$newFiles[$dstFileName] = true;
+
+			self::assertSvgIsSafe( $src );
+			$dest = "{$options['dest_storage_path']}/$dstFileName";
 			$ops[] = [
 				'op' => 'store',
-				'src' => $srcPng,
-				'dst' => $destPng
+				'src' => $src,
+				'dst' => $dest,
+				'headers' => [
+					'Content-Type' => 'image/svg+xml'
+				]
 			];
-			[ $width, $height ] = self::imageSize( $srcPng );
-			$metaData[$dstPngFileName]['size'] = [ $width, $height ];
-			$newFiles[$dstPngFileName] = true;
-
-			if ( $wgScoreUseSvg ) {
-				self::assertSvgIsSafe( $srcSvg );
-				$destSvg = "{$options['dest_storage_path']}/$dstSvgFileName";
-				$ops[] = [
-					'op' => 'store',
-					'src' => $srcSvg,
-					'dst' => $destSvg,
-					'headers' => [
-						'Content-Type' => 'image/svg+xml'
-					]
-				];
-				$newFiles[$dstSvgFileName] = true;
-			}
 		}
 
 		$dstFileName = "{$options['file_name_prefix']}.json";
@@ -945,7 +905,7 @@ class Score {
 	}
 
 	/**
-	 * Get error information from the output returned by scripts/generatePngAndMidi.sh
+	 * Get error information from the output returned by scripts/generateSvgAndMidi.sh
 	 * and throw a relevant error.
 	 *
 	 * @throws ScoreException
@@ -1022,10 +982,7 @@ class Score {
 			// - score-abcconversionerr
 			// - score-notexecutable
 			// - score-compilererr
-			// - score-nops
 			// - score-scripterr
-			// - score-gs-error
-			// - score-trimerr
 			// - score-readerr
 			// - score-pregreplaceerr
 			// - score-audioconversionerr
@@ -1039,14 +996,56 @@ class Score {
 	}
 
 	/**
-	 * Extract the size of one of our generated PNG images
+	 * Extract the size of a generated LilyPond image.
 	 *
-	 * @param string $filename
-	 * @return array of ints (width, height)
+	 * SVG emitted by LilyPond 2.24 has width and height specified in points at
+	 * approximately 72 DPi. PNG files are emitted at 101 DPi, so we multiply by a
+	 * factor to retrieve plausible px values for the img tag width and height
+	 * attributes. Older versions may emit dimensions in millimetres, in which case
+	 * we convert to points first.
+	 *
+	 * For example, an A4 page (by definition 210 × 297 mm) is generated by
+	 * Lilypond as a PNG image with 835 × 1181 pixels, but the SVG generated has
+	 * the dimensions given in attributes as width="596pt" height="843pt" with or
+	 * without the "pt" depending on the version of LilyPond.
+	 *
+	 * @param string $filename The SVG file to inspect
+	 * @return array Pair of ints as (width, height)
 	 */
-	private static function imageSize( string $filename ): array {
-		[ $width, $height ] = getimagesize( $filename );
-		return [ $width, $height ];
+	public static function imageSize( string $filename ): array {
+		$PT_PER_MM = ( 843 / 297 + 596 / 210 ) / 2;
+		$PT_SCALING = 101 / 72.0825;
+
+		try {
+			$svg = new SVGReader( $filename );
+
+			$attr_width = $svg->getMetadata()['originalWidth'];
+			$attr_height = $svg->getMetadata()['originalHeight'];
+			$scale_factor = $PT_SCALING;
+
+			// adjust scaling if SVG dimensions are in millimetres, e.g. width="250.00mm"
+			if ( str_contains( $attr_width, 'mm' ) && str_contains( $attr_height, 'mm' ) ) {
+				$scale_factor *= $PT_PER_MM;
+			}
+
+			// use int cast to extract numerical value from unit string, e.g. width="190pt"
+			$width = (int)$attr_width;
+			$height = (int)$attr_height;
+
+			if ( !$width || !$height ) {
+				self::debug( "imageSize: zero dimensions or not found in SVG '$filename'\n" );
+				return [ 0, 0 ];
+			}
+
+			return [
+				(int)round( $width * $scale_factor ),
+				(int)round( $height * $scale_factor ),
+			];
+		} catch ( InvalidSVGException $e ) {
+			// Invalid SVG handled elsewhere with assertSvgIsSafe, so just return here
+			self::debug( "imageSize: SVG file '$filename' invalid: " . $e->getMessage() );
+			return [ 0, 0 ];
+		}
 	}
 
 	private static function getPaperCode( array $paperConfig = [] ): string {

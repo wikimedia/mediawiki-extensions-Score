@@ -120,14 +120,6 @@
 		}
 	},
 	"config": {
-		"ScoreTrim": {
-			"value": null,
-			"description": "Set to false to keep margins on the generated PNG files"
-		},
-		"ScoreUseSvg": {
-			"value": false,
-			"description": "Set to true to output SVG images with PNG fallback. Requires LilyPond version >= 2.23.82 with libcairo support"
-		},
 		"ScoreLilyPond": {
 			"value": "/usr/bin/lilypond"
 		},
@@ -142,13 +134,6 @@
 		},
 		"ScoreLame": {
 			"value": "/usr/bin/lame"
-		},
-		"ScoreGhostscript": {
-			"value": "/usr/bin/gs"
-		},
-		"ScoreImageMagickConvert": {
-			"value": false,
-			"description": "Path to ImageMagick's convert command. If not set, will fallback to $wgImageMagickConvertCommand"
 		},
 		"ScoreEnvironment": {
 			"value": [],
