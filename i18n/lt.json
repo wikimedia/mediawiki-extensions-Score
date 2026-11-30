@@ -20,7 +20,6 @@
 	"score-page": "Puslapis $1",
 	"score-readerr": "Nepavyko nuskaityti failo $1.",
 	"score-soundfontnotexists": "Soundfont nerastas: $1 neegzistuoja. Įsitikinkite, kad <code>$wgScoreSoundfont</code> nustatytas teisingai.",
-	"score-trimerr": "Paveikslėlio apkarpyti nepavyko:\n$1 \nNustatykite <code>$wgScoreTrim=false</code>, jei ši problema išlieka.",
 	"score-versionerr": "Nepavyko gauti LilyPond versijos:\n$1",
 	"score-visualeditor-mwscoredialog-audio": "Įtraukti garso failą (automatiškai sugeneruotas pagal numatytuosius nustatymus)",
 	"score-visualeditor-mwscoredialog-card-advanced": "Išsamiau",

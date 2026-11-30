@@ -17,7 +17,6 @@
 	"score-download-source-file": "Preuzmi LilyPond datoteku",
 	"score-error-category": "Stranice s pogreškama u ispisu partitura",
 	"score-exec-disabled": "Glazbeni zapisi privremeno su onemogućeni.",
-	"score-gs-error": "Pogreška pri pokretanju Ghostscripta:\n$1",
 	"score-nocontent": "Nije moguće učitati datoteku $1 s poslužitelja.",
 	"score-page": "Stranica $1",
 	"score-readerr": "Nije moguće pročitati datoteku $1.",

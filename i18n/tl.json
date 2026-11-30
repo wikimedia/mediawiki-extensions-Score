@@ -17,6 +17,5 @@
 	"score-page": "Pahinang $1",
 	"score-pregreplaceerr": "Nabigo ang pagpapalit ng karaniwang pagsasaad ng PCRE",
 	"score-readerr": "Hindi nagawang basahin ang talaksang $1.",
-	"score-trimerr": "Hindi magupitan ang imahe:\n$1\nItakda ang <code>$wgScoreTrim=false</code> kapag nagtagal ang suliraning ito.",
 	"score-versionerr": "Hindi nagawang makamtan ang bersiyon ng LilyPond: $1"
 }
