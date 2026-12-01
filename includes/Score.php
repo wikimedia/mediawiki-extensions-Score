@@ -572,11 +572,14 @@ class Score {
 		/* return output link(s) */
 		if ( isset( $existingFiles[$imageFileName] ) ) {
 			[ $width, $height ] = $metaData[$imageFileName]['size'];
+			$alt = wfMessage( 'score-img-alt' )
+				->inContentLanguage()
+				->plain();
 			$attribs = [
 				'src' => "{$options['dest_url']}/$imageFileName",
 				'width' => $width,
 				'height' => $height,
-				'alt' => $code,
+				'alt' => $alt,
 			];
 			$link = Html::rawElement( 'img', $attribs );
 		} elseif ( isset( $existingFiles[$multi1FileName] ) ) {
@@ -590,12 +593,16 @@ class Score {
 					->inContentLanguage()
 					->numParams( $i )
 					->plain();
+				$pageAlt = wfMessage( 'score-img-alt-page' )
+					->inContentLanguage()
+					->numParams( $i )
+					->plain();
 				[ $width, $height ] = $metaData[$fileName]['size'];
 				$attribs = [
 					'src' => "{$options['dest_url']}/$fileName",
 					'width' => $width,
 					'height' => $height,
-					'alt' => $pageNumb,
+					'alt' => $pageAlt,
 					'title' => $pageNumb,
 					'style' => "margin-bottom:1em"
 				];
