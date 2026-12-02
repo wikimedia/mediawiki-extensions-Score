@@ -19,6 +19,7 @@
 	"score-abcconversionerr": "No se ha podido convertir el archivo ABC a formato LilyPond:\n$1",
 	"score-audioconversionerr": "No se pudo convertir de MIDI a MP3:\n$1",
 	"score-audiooverridenotfound": "El archivo «<nowiki>$1</nowiki>» especificado a través de override_audio no existe.",
+	"score-audio-fallback": "La reproducción de audio no es compatible en su navegador. Puede [$1 descargar el archivo de audio].",
 	"score-backend-error": "No se pueden copiar los archivos generados en su ubicación final:\n$1",
 	"score-compilererr": "No se pudo compilar el archivo de entrada LilyPond:\n$1",
 	"score-convertoverrideaudio": "No puede solicitar el procesamiento de audio y especificar override_audio al mismo tiempo.",
