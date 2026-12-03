@@ -10,7 +10,8 @@
 			"MohammadtheEditor",
 			"Reza1615",
 			"درفش کاویانی",
-			"Huji"
+			"Huji",
+			"LProfo"
 		]
 	},
 	"score-abc2lynotexecutable": "ای بی‌سی به لیلی‌پوند مبدل نمی‌تواند اجرا شود: $1 یک پوشهٔ اجرایی نیست.\nمطمئن شوید که <code>$wgScoreAbc2Ly</code> به درستی تنظیم شده است.",
@@ -32,7 +33,7 @@
 	"score-invalidaudiooverride": "پرونده «<nowiki>$1</nowiki>» که با override_audio مشخص کردید نامعتبر است. لطفاً فقط اسم پرونده را مشخص کنید، <nowiki>[[…]]</nowiki> و پسوند «{{ns:file}}:» را حذف کنید.",
 	"score-invalidlang": "نمره زبان نامعتبر زبان=\"<nowiki>$1</nowiki>\". در حال حاضر زبانهای شناخته شده زبان=\"لیلی‌پوند\" (پیش‌فرض) و زبان=\"ای‌بی‌سی\" هستند.",
 	"score-invalidnotelanguage": "note-language=\"<nowiki>$1</nowiki>\" نامعتبر است، note languageهای شناخته شده $2 هستند.",
-	"score-lamenotexecutable": "نمی‌توان LAME را اجرا کرد: $1 یک فایل اجرایی نیست. مطمئن شوید <code>$wgScoreLame</code> به درستی تنظیم شده.",
+	"score-lamenotexecutable": "نمی‌توان LAME را اجرا کرد: $1 یک پروندهٔ اجرایی نیست. مطمئن شوید <code>$wgScoreLame</code> به‌درستی تنظیم شده است.",
 	"score-midioverridenotfound": "پوشهٔ \"<nowiki>$1</nowiki>\" که شما با override_midi مشخص کردید نتوانس پیدا شود. لطفاً فقط نام پوشه را مشخص کنید، <nowiki>[[…]]</nowiki> و پیش‌وند \"{{ns:file}}:\" را حذف کنید.",
 	"score-nocontent": "پوشهٔ $1 نتوانست از سرور بارگذاری شود.",
 	"score-noimages": "هیچ تصاویر نمره‌ای تولید نشد. لطفاً کد نمرهٔ خوذ را بررسی کنید.",
