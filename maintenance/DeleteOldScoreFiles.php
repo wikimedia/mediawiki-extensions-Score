@@ -58,6 +58,8 @@ class DeleteOldScoreFiles extends Maintenance {
 		$backend = Score::getBackend();
 		$dir = $backend->getRootStoragePath() . '/score-render';
 
+		$dryRun = $this->hasOption( 'dry-run' );
+
 		$filesToDelete = [];
 		$hasDateOption = $this->hasOption( 'date' );
 		$deleteDate = $this->getOption( 'date' );
@@ -70,6 +72,11 @@ class DeleteOldScoreFiles extends Maintenance {
 				( $hasDateOption &&
 				$backend->getFileTimestamp( [ 'src' => $fullPath ] ) < $deleteDate )
 			) {
+				if ( $dryRun ) {
+					$this->output(
+						"{$fullPath} {$backend->getFileTimestamp( [ 'src' => $fullPath ] )}\n"
+					);
+				}
 				$filesToDelete[] = [ 'op' => 'delete', 'src' => $fullPath, ];
 			}
 		}
@@ -82,7 +89,7 @@ class DeleteOldScoreFiles extends Maintenance {
 		}
 
 		$this->output( "$count old score files to be deleted.\n" );
-		if ( $this->hasOption( 'dry-run' ) ) {
+		if ( $dryRun ) {
 			$this->output( "Dry run, not deleting files.\n" );
 			return;
 		}
