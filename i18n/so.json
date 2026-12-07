@@ -22,6 +22,8 @@
 	"score-exec-disabled": "Muusigga dhibcaha si ku meelgaar ah ayaa loo joojiyey.",
 	"score-file-list-error": "Lama akhrin karo galka sawirrada Score.",
 	"score-fallbacknotexecutable": "FluidSynth lama fulin karo: $1 ma aha fayl la fulin karo. Hubi in <code>$wgScoreFluidsynth</code> si sax ah loo dejiyey.",
+	"score-img-alt": "Qayb ka mid ah qoraalka muusigga ee uu sameeyay Score",
+	"score-img-alt-page": "Bogga $1 ee qoraalka muusigga ee uu sameeyay Score",
 	"score-invalidaudiooverride": "Faylka \"<nowiki>$1</nowiki>\" ee aad ku qeexday override_audio ma aha mid sax ah. Fadlan sheeg kaliya magaca faylka, kana tag <nowiki>[[…]]</nowiki> iyo horgalaha \"{{ns:file}}:\".",
 	"score-invalidlang": "Luqadda dhibcaha lang=\"<nowiki>$1</nowiki>\" ma aha mid sax ah. Luqadaha hadda la aqoonsan yahay waa lang=\"lilypond\" (kan caadiga ah) iyo lang=\"ABC\".",
 	"score-invalidnotelanguage": "note-language=\"<nowiki>$1</nowiki>\" ma aha mid sax ah. Luqadaha ogaaw ee hadda la aqoonsan yahay waa: $2",

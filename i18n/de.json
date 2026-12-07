@@ -29,6 +29,8 @@
 	"score-exec-disabled": "Musiknoten sind vorübergehend deaktiviert.",
 	"score-file-list-error": "Es konnte nicht aus dem Score Bilder-Verzeichnis gelesen werden.",
 	"score-fallbacknotexecutable": "FluidSynth konnte nicht ausgeführt werden: $1 ist keine ausführbare Datei. Stelle sicher, dass <code>$wgScoreFluidsynth</code> richtig konfiguriert ist.",
+	"score-img-alt": "Segment der Musiknotation, der von Score erzeugt wird",
+	"score-img-alt-page": "Seite $1 der Musiknotation von Score erstellt",
 	"score-invalidaudiooverride": "Die angegebene Datei „<nowiki>$1</nowiki>“ mit override_audio ist ungültig. Bitte gib nur den Dateinamen an und lasse <nowiki>[[…]]</nowiki> sowie das Präfix „{{ns:file}}:“ weg.",
 	"score-invalidlang": "Die für die Partitur verwendete Sprache <code>lang=\"<nowiki>$1</nowiki>\"</code> ist ungültig. Die derzeit verwendbaren Sprache sind <code>lang=\"lilypond\"</code> (die Standardeinstellung) und <code>lang=\"ABC\"</code>.",
 	"score-invalidnotelanguage": "Ungültiges note-language=\"<nowiki>$1</nowiki>\". Die derzeit erkennbaren Notensprachen sind: $2",

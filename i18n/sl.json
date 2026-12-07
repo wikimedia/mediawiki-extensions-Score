@@ -21,6 +21,8 @@
 	"score-exec-disabled": "Notni zapisi so začasno onemogočeni.",
 	"score-file-list-error": "Ni mogoče brati iz imenika slik Score.",
 	"score-fallbacknotexecutable": "FluidSynth ni bilo mogoče izvesti: $1 ni izvedljiva datoteka. Prepričajte se, da je pot <code>$wgScoreFluidsynth</code> pravilno določena.",
+	"score-img-alt": "segment glasbenega zapisa, ki ga je ustvaril Score",
+	"score-img-alt-page": "Stran $1 glasbenega zapisa, ustvarjenega s Score",
 	"score-invalidaudiooverride": "Datoteka »<nowiki>$1</nowiki>«, ki ste jo določili z override_audio, je neveljavna. Prosimo, navedite samo ime datoteke, izpustite <nowiki>[[…]]</nowiki> in predpono »{{ns:file}}:«.",
 	"score-invalidlang": "Neveljaven jezik notnega zapisa lang=\"<nowiki>$1</nowiki>\". Trenutno prepoznana jezika sta lang=\"lilypond\" (privzeto) in lang=\"ABC\".",
 	"score-invalidnotelanguage": "Neveljaven note-language=\"<nowiki> $1</nowiki>\". Trenutno prepoznani notni jeziki so: $2",
