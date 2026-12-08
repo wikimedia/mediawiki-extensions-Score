@@ -22,6 +22,8 @@
 	"score-exec-disabled": "Łe partiture muxicałi łe xe desativà tenporaneamente.",
 	"score-file-list-error": "No se ga podesto łèxar da ła carteła de łe imàjini de Score.",
 	"score-fallbacknotexecutable": "No se ga podesto exeguir FluidSynth: $1 no’l xe un file exeguìbiłe. Controła che <code>$wgScoreFluidsynth</code> el sia inpostà coretamente.",
+	"score-img-alt": "Segménto de notasion muzegałe generà da Score",
+	"score-img-alt-page": "Pàjina $1 de notasion muzegałe generà da Score",
 	"score-invalidaudiooverride": "El file «<nowiki>$1</nowiki>» che te ga speçifegà co override_audio no’l xe vàłido. Speçìfega soło el nome de’l file, sensa <nowiki>[[…]]</nowiki> né el prefiso «{{ns:file}}:».",
 	"score-invalidlang": "Łengua de ła partitura mìa vàłida: lang=\"<nowiki>$1</nowiki>\". Par deso łe łengue riconoseste łe xe lang=\"lilypond\" (predefinìa) e lang=\"ABC\".",
 	"score-invalidnotelanguage": "note-language=\"<nowiki>$1</nowiki>\" mìa vàłido. Par deso łe notasion de łe note riconoseste łe xe: $2",
