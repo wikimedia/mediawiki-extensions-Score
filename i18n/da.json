@@ -26,6 +26,8 @@
 	"score-exec-disabled": "Noder er midlertidigt deaktiveret.",
 	"score-file-list-error": "Kan ikke læse fra Scores billedmappen.",
 	"score-fallbacknotexecutable": "FluidSynth kunne ikke udføres: $1 er ikke en eksekverbar fil. Sørg for, at <code>$wgScoreFluidsynth</code> er indstillet korrekt.",
+	"score-img-alt": "segment af musiknotation genereret af Score",
+	"score-img-alt-page": "Side $1 af musiknotation genereret af Score",
 	"score-invalidaudiooverride": "Filen \"<nowiki>$1</nowiki>\" du angav med override_audio er ugyldig. Angiv kun filnavnet, udelad <nowiki>[[…]]</nowiki> og præfikset \"{{ns:file}}:\".",
 	"score-invalidlang": "lang=\"<nowiki>$1</nowiki>\" er et ugyldigt partitursprog. De sprog, der kan genkendes i øjeblikket, er lang=\"lilypond\" (standardværdien) og lang=\"ABC\".",
 	"score-invalidnotelanguage": "Ugyldigt note-language=\"<nowiki>$1</nowiki>\". Aktuelt anerkendte nodesprog er: $2",
