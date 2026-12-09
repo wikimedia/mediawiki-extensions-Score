@@ -23,7 +23,7 @@
 	"score-deprecated-category-desc": "Description on [[Special:TrackingCategories]] for the {{msg-mw|score-deprecated-category}} tracking category.",
 	"score-desc": "{{desc|name=Score|url=https://www.mediawiki.org/wiki/Extension:Score}}",
 	"score-download-midi-file": "Content of link to download MIDI file of score shown in score popup",
-	"score-download-source-file": "Content of link to download the LilyPond  file of score shown in score popup",
+	"score-download-source-file": "Content of link to download the LilyPond file of score shown in score popup",
 	"score-error-category": "{{tracking category name}}\nName of [[mw:Help:Tracking categories|tracking category]] to list pages where there was an error rendering the <code>&lt;score></code> tag.",
 	"score-error-category-desc": "Description on [[Special:TrackingCategories]] for the {{msg-mw|score-error-category}} tracking category.",
 	"score-exec-disabled": "Message shown in the page when rendering of new score files is disabled",
