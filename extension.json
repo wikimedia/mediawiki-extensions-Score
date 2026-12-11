@@ -92,10 +92,7 @@
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "MediaWiki\\Extension\\Score\\Hooks",
-			"services": [
-				"MainConfig"
-			]
+			"class": "MediaWiki\\Extension\\Score\\Hooks"
 		},
 		"ResourceLoaderRegisterModulesHookHandler": {
 			"class": "MediaWiki\\Extension\\Score\\ResourceLoaderRegisterModulesHookHandler",
