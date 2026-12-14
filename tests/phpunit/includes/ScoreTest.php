@@ -235,6 +235,70 @@ class ScoreTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * Store files the way Score stored a render before SVG-only output
+	 * (T438258): sizes in the metadata under the PNG names.
+	 *
+	 * @param string $code Score code
+	 * @param string[] $images Image file suffixes, e.g. '.png' or '-page1.png'
+	 * @return string The URL prefix of the stored files
+	 */
+	private function storeLegacyRender( string $code, array $images ): string {
+		$this->overrideConfigValue( 'ScoreLilyPondFakeVersion', '2.24.4' );
+		TestingAccessWrapper::newFromClass( Score::class )->backend = null;
+
+		$key = \Wikimedia\base_convert( sha1( serialize( [
+			'code' => $code,
+			'lang' => 'lilypond',
+			'note-language' => 'nederlands',
+			'raw' => false,
+			'ExtVersion' => 1,
+			'LyVersion' => '2.24.4',
+		] ) ), 16, 36, 31 );
+		$dir = "{$key[0]}/{$key[1]}/$key";
+		$prefix = substr( $key, 0, 8 );
+
+		$backend = Score::getBackend();
+		$root = $backend->getRootStoragePath() . "/score-render/$dir";
+		$this->assertStatusGood( $backend->prepare( [ 'dir' => $root ] ) );
+		$metaData = [];
+		$files = [ "$prefix.midi" => 'MThd' ];
+		foreach ( $images as $suffix ) {
+			$files["$prefix$suffix"] = 'png';
+			$metaData["$prefix$suffix"] = [ 'size' => [ 126, 88 ] ];
+		}
+		$files["$prefix.json"] = json_encode( $metaData );
+		foreach ( $files as $name => $content ) {
+			$this->assertStatusGood( $backend->quickCreate(
+				[ 'dst' => "$root/$name", 'content' => $content ] ) );
+		}
+		return "/test-upload/lilypond/$dir/$prefix";
+	}
+
+	/**
+	 * A render stored before SVG-only output shows its PNG file, even with
+	 * exec disabled.
+	 */
+	public function testRenderScoreShowsStoredPng(): void {
+		$url = $this->storeLegacyRender( 'c d e f', [ '.png' ] );
+		$result = Score::renderScore( 'c d e f', [] );
+		$this->assertStringNotContainsString( 'mw-ext-score-disabled', $result );
+		$this->assertStringContainsString( "src=\"$url.png\"", $result );
+		$this->assertStringContainsString( 'mw-ext-score-png', $result );
+		$this->assertStringNotContainsString( 'skin-invert', $result );
+	}
+
+	/**
+	 * The same for a render with more than one page.
+	 */
+	public function testRenderScoreShowsStoredPngPages(): void {
+		$url = $this->storeLegacyRender( 'c d e f g', [ '-page1.png', '-page2.png' ] );
+		$result = Score::renderScore( 'c d e f g', [] );
+		$this->assertStringNotContainsString( 'mw-ext-score-disabled', $result );
+		$this->assertStringContainsString( "src=\"$url-page1.png\"", $result );
+		$this->assertStringContainsString( "src=\"$url-page2.png\"", $result );
+	}
+
+	/**
 	 * Test renderScore() with different languages
 	 *
 	 * @dataProvider provideRenderScoreLanguages
