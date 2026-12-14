@@ -515,6 +515,26 @@ class Score {
 			$metaData = [];
 		}
 
+		// Renders from before SVG-only output (T438258) have their sizes in the
+		// metadata under the PNG names. Show the stored PNG files for those rather
+		// than rendering again, which fails while rendering is disabled.
+		$usePng = false;
+		if (
+			!isset( $metaData[$imageFileName]['size'] )
+			&& !isset( $metaData[$multi1FileName]['size'] )
+		) {
+			$pngFileName = "{$options['file_name_prefix']}.png";
+			$pngMulti1FileName = "{$options['file_name_prefix']}-page1.png";
+			if (
+				( isset( $existingFiles[$pngFileName] ) && isset( $metaData[$pngFileName]['size'] ) )
+				|| ( isset( $existingFiles[$pngMulti1FileName] ) && isset( $metaData[$pngMulti1FileName]['size'] ) )
+			) {
+				$usePng = true;
+				$imageFileName = $pngFileName;
+				$multi1FileName = $pngMulti1FileName;
+			}
+		}
+
 		if (
 			!isset( $existingFiles[$metaDataFileName] )
 			|| (
@@ -585,7 +605,9 @@ class Score {
 		} elseif ( isset( $existingFiles[$multi1FileName] ) ) {
 			$link = '';
 			for ( $i = 1; ; ++$i ) {
-				$fileName = "{$options['file_name_prefix']}-$i.svg";
+				$fileName = $usePng
+					? "{$options['file_name_prefix']}-page$i.png"
+					: "{$options['file_name_prefix']}-$i.svg";
 				if ( !isset( $existingFiles[$fileName] ) ) {
 					break;
 				}
@@ -647,8 +669,12 @@ class Score {
 			'class' => 'mw-ext-score noresize'
 		];
 
-		// support SVG dark mode output using "skin-invert" CSS class, T431148
-		$attributes['class'] .= ' mw-ext-score-svg skin-invert';
+		if ( $usePng ) {
+			$attributes['class'] .= ' mw-ext-score-png';
+		} else {
+			// support SVG dark mode output using "skin-invert" CSS class, T431148
+			$attributes['class'] .= ' mw-ext-score-svg skin-invert';
+		}
 
 		if ( $options['override_midi']
 			|| isset( $existingFiles["{$options['file_name_prefix']}.midi"] ) ) {
