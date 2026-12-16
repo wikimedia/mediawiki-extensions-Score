@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Dj",
 			"Hanna Tardos",
 			"Máté",
 			"Tacsipacsi"
@@ -10,6 +11,7 @@
 	"score-abcconversionerr": "Az ABC fájl átalakítása LilyPond formátumra sikertelen:\n$1",
 	"score-audioconversionerr": "A MIDI MP3-má alakítása sikertelen:\n$1",
 	"score-audiooverridenotfound": "Az <var>override_audio</var> attribútumban megadott „<nowiki>$1</nowiki>” fájl nem létezik.",
+	"score-audio-fallback": "A böngésződ nem támogatja a hanglejátszást. A hangfájlt [$1 letöltheted].",
 	"score-backend-error": "Nem sikerült a generált fájlokat a végleges helyükre másolni:\n$1",
 	"score-compilererr": "A LilyPond bemeneti fájl fordítása sikertelen:\n$1",
 	"score-convertoverrideaudio": "Nem kérheted audiofájl generálását, ha megadtad az <var>override_ogg</var> attribútumot.",
@@ -21,6 +23,10 @@
 	"score-error-category": "Lapok kottafeldolgozási hibákkal",
 	"score-error-category-desc": "Hiba történt a kotta feldolgozása közben.",
 	"score-exec-disabled": "A kották ideiglenesen le vannak tiltva.",
+	"score-file-list-error": "Nem sikerült olvasni a Score képeit tároló könyvtárból.",
+	"score-fallbacknotexecutable": "A FluidSynth nem futtatható: $1 nem végrehajtható fájl. Ellenőrizd, hogy a <code>$wgScoreFluidsynth</code> beállítás értéke helyes-e.",
+	"score-img-alt": "A Score által létrehozott kottarészlet",
+	"score-img-alt-page": "A Score által létrehozott kotta $1. oldala",
 	"score-invalidaudiooverride": "Az <var>override_audio</var> attribútumban megadott „<nowiki>$1</nowiki>” fájl érvénytelen. Csak a fájlnevet add meg, <nowiki>[[…]]</nowiki> kód vagy „{{ns:file}}:” előtag nélkül.",
 	"score-invalidlang": "Érvénytelen kottanyelv: lang=\"<nowiki>$1</nowiki>\". Jelenleg a felismert nyelvek a következők: lang=\"lilypond\" (alapértelmezett) és lang=\"ABC\".",
 	"score-invalidnotelanguage": "Érvénytelen <code>note-language=\"<nowiki>$1</nowiki>\"</code>. A jelenleg felismert nyelvek a következők: $2",
@@ -35,7 +41,10 @@
 	"score-page": "$1. oldal",
 	"score-pregreplaceerr": "A PCRE reguláris kifejezéses csere sikertelen",
 	"score-readerr": "A(z) $1 fájl olvasása sikertelen.",
-	"score-use-category": "Lapok kottákkal",
+	"score-scripterr": "Nem sikerült futtatni a távoli szkriptet: a(z) $1 a(z) $2 kilépési kóddal fejeződött be.\n$3",
+	"score-soundfontnotexists": "A hangbank (SoundFont) nem található: $1 nem létezik. Ellenőrizd, hogy a <code>$wgScoreSoundfont</code> beállítás értéke helyes-e.",
+	"score-use-category": "A Score kiterjesztést használó lapok",
+	"score-use-category-desc": "Ezek a lapok a [https://www.mediawiki.org/wiki/Extension:Score Score] kiterjesztést használják.",
 	"score-versionerr": "A LilyPond-verzió lekérése sikertelen:\n$1",
 	"score-visualeditor-mwscoredialog-audio": "Audiofájl mellékelése (alapértelmezetten automatikusan generált)",
 	"score-visualeditor-mwscoredialog-card-advanced": "Haladó",
@@ -43,6 +52,7 @@
 	"score-visualeditor-mwscoredialog-lang": "Nyelv",
 	"score-visualeditor-mwscoredialog-notelanguage": "Kottaleíró nyelv",
 	"score-visualeditor-mwscoredialog-override-audio": "Létező audiofájl használata",
+	"score-visualeditor-mwscoredialog-override-audio-placeholder": "Meglévő hangfájl neve",
 	"score-visualeditor-mwscoredialog-override-midi": "Létező MIDI-fájl használata",
 	"score-visualeditor-mwscoredialog-override-midi-placeholder": "Létező MIDI-fájl neve",
 	"score-visualeditor-mwscoredialog-raw": "Ez egy teljes LilyPond-fájl",
