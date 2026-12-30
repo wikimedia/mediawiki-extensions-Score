@@ -26,10 +26,11 @@
 namespace MediaWiki\Extension\Score;
 
 use Exception;
-use InvalidSVGException;
 use MediaWiki\Html\Html;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\Logger\LoggerFactory;
+use MediaWiki\Media\InvalidSVGException;
+use MediaWiki\Media\SVGReader;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\Output\StreamFile;
@@ -39,7 +40,6 @@ use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use MediaWiki\WikiMap\WikiMap;
 use Shellbox\Command\BoxedCommand;
-use SVGReader;
 use Wikimedia\FileBackend\FileBackend;
 use Wikimedia\FileBackend\FSFileBackend;
 use Wikimedia\LockManager\NullLockManager;
